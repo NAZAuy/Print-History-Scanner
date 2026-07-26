@@ -6,6 +6,12 @@ This repository contains two PowerShell scripts designed to inspect and export W
 
 These scripts provide a simple way to review print-related activity on Windows systems and support basic analysis or reporting tasks.
 
+### Example execution
+
+The following image shows the scripts in use during execution:
+
+![Print History Scanner execution](screenshot01.jpg)
+
 ## Files
 
 - PrintHistoryScanner.ps1 — English version

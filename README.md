@@ -2,26 +2,36 @@
 
 This repository contains two PowerShell scripts designed to inspect and export Windows print history information.
 
-## Included Files
+## Overview
 
-- PrintHistoryScanner.ps1
-- PrintHistoryScanner_sp.ps1
+These scripts provide a simple way to review print-related activity on Windows systems and support basic analysis or reporting tasks.
+
+## Files
+
+- PrintHistoryScanner.ps1 — English version
+- PrintHistoryScanner_sp.ps1 — Spanish version
+
+## Requirements
+
+- Windows operating system
+- PowerShell 5.1 or later
+- Appropriate permissions to access the relevant print history data
 
 ## Usage
 
-Run either script from PowerShell:
+Run the scripts from PowerShell:
 
 ```powershell
 ./PrintHistoryScanner.ps1
 ./PrintHistoryScanner_sp.ps1
 ```
 
-## Purpose
-
-These scripts are intended to help users review print-related activity from the Windows environment and support basic analysis or reporting tasks.
-
 ## Notes
 
-The scripts are provided as practical utilities and may be adapted to suit specific operational or reporting requirements.
+These scripts are provided as practical utilities and may be adapted to suit specific operational or reporting requirements.
 
-También disponible en español: use PrintHistoryScanner_sp.ps1 para la versión en español.
+Also available in Spanish: use PrintHistoryScanner_sp.ps1 for the Spanish version.
+
+## License
+
+This project is licensed under the MIT License. See the LICENSE file for details.

@@ -3,10 +3,16 @@
 $LogName = "Microsoft-Windows-PrintService/Operational"
 $EventID = 307
 
+function PauseAndExit {
+    Write-Host "Press any key to close this window..." -ForegroundColor White
+    [void]$Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+    exit
+}
+
 # Notify the user that administrator privileges are required
 if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
     Write-Host "[-] This script requires administrator privileges. Please run it as an administrator." -ForegroundColor Red
-    Exit
+    PauseAndExit
 }
 
 Write-Host "==========================================================" -ForegroundColor Cyan
@@ -29,7 +35,7 @@ if (-not $log.IsEnabled) {
     } else {
         Write-Host "[-] Print operational logging was not enabled. Exiting script." -ForegroundColor Red
     }
-    Exit
+    PauseAndExit
 } else {
     Write-Host "[+] Print operational logging is ENABLED." -ForegroundColor Green
 }
@@ -38,7 +44,7 @@ try {
     $events = Get-WinEvent -FilterHashtable @{LogName=$LogName; Id=$EventID} -MaxEvents 20 -ErrorAction Stop
 } catch {
     Write-Host "[-] No recent print records were found (ID 307)." -ForegroundColor Red
-    Exit
+    PauseAndExit
 }
 
 foreach ($event in $events) {
@@ -82,6 +88,4 @@ foreach ($event in $events) {
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "`nProcess completed." -ForegroundColor Yellow
 
-# Interactive pause to prevent the window from closing
-Write-Host "Press any key to close this window..." -ForegroundColor White
-[void]$Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+PauseAndExit

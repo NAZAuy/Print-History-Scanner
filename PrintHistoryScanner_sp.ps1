@@ -3,10 +3,16 @@
 $LogName = "Microsoft-Windows-PrintService/Operational"
 $EventID = 307
 
+function Salir {
+    Write-Host "Presione cualquier tecla para cerrar esta ventana..." -ForegroundColor White
+    [void]$Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+    exit
+}
+
 # Aviso al usuario que requiere privilegios de administrador
 if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
     Write-Host "[-] Este script requiere privilegios de administrador. Por favor, ejecútelo como administrador." -ForegroundColor Red
-    Exit
+    Salir
 }
 
 Write-Host "==========================================================" -ForegroundColor Cyan
@@ -29,7 +35,7 @@ if (-not $log.IsEnabled) {
     } else {
         Write-Host "[-] No se activó el registro operativo de impresión. Saliendo del script." -ForegroundColor Red
     }
-    Exit
+    Salir
 } else {
     Write-Host "[+] El registro operativo de impresión está ACTIVADO." -ForegroundColor Green
 }
@@ -38,7 +44,7 @@ try {
     $events = Get-WinEvent -FilterHashtable @{LogName=$LogName; Id=$EventID} -MaxEvents 20 -ErrorAction Stop
 } catch {
     Write-Host "[-] No se encontraron registros de impresión recientes (ID 307)." -ForegroundColor Red
-    Exit
+    Salir
 }
 
 foreach ($event in $events) {
@@ -82,6 +88,4 @@ foreach ($event in $events) {
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "`nProceso finalizado." -ForegroundColor Yellow
 
-# Pausa interactiva para evitar el cierre de la ventana
-Write-Host "Presione cualquier tecla para cerrar esta ventana..." -ForegroundColor White
-[void]$Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+Salir

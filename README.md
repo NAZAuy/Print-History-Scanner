@@ -1,21 +1,27 @@
 # Print History Scanner
 
-Este repositorio contiene dos scripts de PowerShell para inspeccionar y exportar el historial de impresiones en Windows.
+This repository contains two PowerShell scripts designed to inspect and export Windows print history information.
 
-## Archivos incluidos
+## Included Files
 
-- PrintHistoryScanner_english.ps1
-- PrintHistoryScanner_spanish.ps1
+- PrintHistoryScanner.ps1
+- PrintHistoryScanner_sp.ps1
 
-## Uso
+## Usage
 
-Ejecuta cualquiera de los scripts desde PowerShell:
+Run either script from PowerShell:
 
 ```powershell
-./PrintHistoryScanner_english.ps1
-./PrintHistoryScanner_spanish.ps1
+./PrintHistoryScanner.ps1
+./PrintHistoryScanner_sp.ps1
 ```
 
-## Notas
+## Purpose
 
-Los scripts están pensados para trabajar con el historial de impresoras de Windows y pueden adaptarse según tus necesidades.
+These scripts are intended to help users review print-related activity from the Windows environment and support basic analysis or reporting tasks.
+
+## Notes
+
+The scripts are provided as practical utilities and may be adapted to suit specific operational or reporting requirements.
+
+También disponible en español: use PrintHistoryScanner_sp.ps1 para la versión en español.

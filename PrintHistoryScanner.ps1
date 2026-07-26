@@ -47,37 +47,37 @@ foreach ($event in $events) {
     $Fecha   = $event.TimeCreated
 
     # Initialize default variables
-    $Documento = "Unknown"; $Usuario = "Unknown"; $Equipo = "Unknown"
-    $Impresora = "Unknown"; $Tamaño = "Unknown"; $Paginas = "Unknown"
+    $Document = "Unknown"; $User = "Unknown"; $Client = "Unknown"
+    $Print = "Unknown"; $Size = "Unknown"; $Page = "Unknown"
 
     # Parse the text using exact Spanish event log patterns
-    if ($Message -match "El documento (?<Doc>.*?), (?<User>.*?) propiedad de (?<Owner>.*?) en (?<Client>.*?) se imprimió en (?<Print>.*?) mediante") {
-        $Documento = $Matches['User'].Trim()    # Actual name of the document/print job
-        $Usuario   = $Matches['Owner'].Trim()   # User who submitted the print job
-        $Equipo    = $Matches['Client'].Trim()  # Source PC (Local or Network)
-        $Impresora = $Matches['Print'].Trim()   # Printer model
+    if ($Message -match "El documento (?<Doc>.*?), (?<User>.*?) propiedad de (?<Owner>.*?) en (?<Client>.*?) se imprimi� en (?<Print>.*?) mediante") {
+        $Document = $Matches['User'].Trim()    # Actual name of the document/print job
+        $User   = $Matches['Owner'].Trim()   # User who submitted the print job
+        $Client    = $Matches['Client'].Trim()  # Source PC (Local or Network)
+        $Print = $Matches['Print'].Trim()   # Printer model
     }
 
     # Extract the size in bytes
-    if ($Message -match "Tamaño en bytes: (?<Bytes>\d+)") {
+    if ($Message -match "Tama�o en bytes: (?<Bytes>\d+)") {
         $Bytes = [int64]$Matches['Bytes']
-        $Tamaño = [string]([math]::Round($Bytes / 1KB, 2)) + " KB"
+        $Size = [string]([math]::Round($Bytes / 1KB, 2)) + " KB"
     }
 
     # Extract the printed pages
-    if ($Message -match "Páginas imprimidas: (?<Pages>\d+)") {
-        $Paginas = $Matches['Pages']
+    if ($Message -match "P�ginas imprimidas: (?<Pages>\d+)") {
+        $Page = $Matches['Pages']
     }
 
     # Clean visual format in the console
     Write-Host "----------------------------------------------------------" -ForegroundColor Gray
     Write-Host "Date/Time:   " -NoNewline -ForegroundColor White; Write-Host $Fecha -ForegroundColor Green
-    Write-Host "Document:    " -NoNewline -ForegroundColor White; Write-Host $Documento -ForegroundColor Yellow
-    Write-Host "User:        " -NoNewline -ForegroundColor White; Write-Host $Usuario -ForegroundColor Cyan
-    Write-Host "From PC:     " -NoNewline -ForegroundColor White; Write-Host $Equipo -ForegroundColor Magenta
-    Write-Host "Printer:     " -NoNewline -ForegroundColor White; Write-Host $Impresora -ForegroundColor DarkYellow
-    Write-Host "Pages:       " -NoNewline -ForegroundColor White; Write-Host $Paginas -ForegroundColor Cyan
-    Write-Host "Size:        " -NoNewline -ForegroundColor White; Write-Host $Tamaño -ForegroundColor Cyan
+    Write-Host "Document:    " -NoNewline -ForegroundColor White; Write-Host $Document -ForegroundColor Yellow
+    Write-Host "User:        " -NoNewline -ForegroundColor White; Write-Host $User -ForegroundColor Cyan
+    Write-Host "From PC:     " -NoNewline -ForegroundColor White; Write-Host $Client -ForegroundColor Magenta
+    Write-Host "Printer:     " -NoNewline -ForegroundColor White; Write-Host $Print -ForegroundColor DarkYellow
+    Write-Host "Pages:       " -NoNewline -ForegroundColor White; Write-Host $Page -ForegroundColor Cyan
+    Write-Host "Size:        " -NoNewline -ForegroundColor White; Write-Host $Size -ForegroundColor Cyan
 }
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "`nProcess completed." -ForegroundColor Yellow

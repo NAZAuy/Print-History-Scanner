@@ -5,39 +5,39 @@ $EventID = 307
 
 # Aviso al usuario que requiere privilegios de administrador
 if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
-    Write-Host "[-] Este script requiere privilegios de administrador. Por favor, ejecÃºtelo como administrador." -ForegroundColor Red
+    Write-Host "[-] Este script requiere privilegios de administrador. Por favor, ejecútelo como administrador." -ForegroundColor Red
     Exit
 }
 
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "   ÃšLTIMOS REGISTROS DE IMPRESIÃ“N (LOCAL Y RED)           " -ForegroundColor Cyan
+Write-Host "   ÚLTIMOS REGISTROS DE IMPRESIÓN (LOCAL Y RED)           " -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "Buscando eventos en el sistema...`n" -ForegroundColor Yellow
 
 $log = Get-WinEvent -ListLog $LogName
 if (-not $log.IsEnabled) {
-    Write-Host "[-] El registro operativo de impresiÃ³n estÃ¡ DESACTIVADO." -ForegroundColor Red
+    Write-Host "[-] El registro operativo de impresión está DESACTIVADO." -ForegroundColor Red
     # Solicitamos al usuario si decea activar el registro
-    $activar = Read-Host "Â¿Desea activar el registro operativo de impresiÃ³n? (S/N)"
+    $activar = Read-Host "¿Desea activar el registro operativo de impresión? (S/N)"
     if ($activar -eq "S" -or $activar -eq "s") {
         try {
             wevtutil.exe sl $LogName /e:true
-            Write-Host "[+] Registro operativo de impresiÃ³n activado correctamente." -ForegroundColor Green
+            Write-Host "[+] Registro operativo de impresión activado correctamente." -ForegroundColor Green
         } catch {
-            Write-Host "[-] Error al activar el registro operativo de impresiÃ³n." -ForegroundColor Red
+            Write-Host "[-] Error al activar el registro operativo de impresión." -ForegroundColor Red
         }
     } else {
-        Write-Host "[-] No se activÃ³ el registro operativo de impresiÃ³n. Saliendo del script." -ForegroundColor Red
+        Write-Host "[-] No se activó el registro operativo de impresión. Saliendo del script." -ForegroundColor Red
     }
     Exit
 } else {
-    Write-Host "[+] El registro operativo de impresiÃ³n estÃ¡ ACTIVADO." -ForegroundColor Green
+    Write-Host "[+] El registro operativo de impresión está ACTIVADO." -ForegroundColor Green
 }
 
 try {
     $events = Get-WinEvent -FilterHashtable @{LogName=$LogName; Id=$EventID} -MaxEvents 20 -ErrorAction Stop
 } catch {
-    Write-Host "[-] No se encontraron registros de impresiÃ³n recientes (ID 307)." -ForegroundColor Red
+    Write-Host "[-] No se encontraron registros de impresión recientes (ID 307)." -ForegroundColor Red
     Exit
 }
 
@@ -48,24 +48,24 @@ foreach ($event in $events) {
 
     # Inicializar variables por defecto
     $Documento = "Desconocido"; $Usuario = "Desconocido"; $Equipo = "Desconocido"
-    $Impresora = "Desconocido"; $TamaÃ±o = "Desconocido"; $Paginas = "Desconocido"
+    $Impresora = "Desconocido"; $Tamaño = "Desconocido"; $Paginas = "Desconocido"
 
-    # Analizar el texto usando patrones exactos en espaÃ±ol
-    if ($Message -match "El documento (?<Doc>.*?), (?<User>.*?) propiedad de (?<Owner>.*?) en (?<Client>.*?) se imprimiÃ³ en (?<Print>.*?) mediante") {
+    # Analizar el texto usando patrones exactos en español
+    if ($Message -match "El documento (?<Doc>.*?), (?<User>.*?) propiedad de (?<Owner>.*?) en (?<Client>.*?) se imprimió en (?<Print>.*?) mediante") {
         $Documento = $Matches['User'].Trim()    # Nombre real del archivo/trabajo
-        $Usuario   = $Matches['Owner'].Trim()   # Usuario que mandÃ³ a imprimir
+        $Usuario   = $Matches['Owner'].Trim()   # Usuario que mandó a imprimir
         $Equipo    = $Matches['Client'].Trim()  # PC de origen (Local o Red)
         $Impresora = $Matches['Print'].Trim()   # Modelo de impresora
     }
 
-    # Extraer el tamaÃ±o en bytes
-    if ($Message -match "TamaÃ±o en bytes: (?<Bytes>\d+)") {
+    # Extraer el tamaño en bytes
+    if ($Message -match "Tamaño en bytes: (?<Bytes>\d+)") {
         $Bytes = [int64]$Matches['Bytes']
-        $TamaÃ±o = [string]([math]::Round($Bytes / 1KB, 2)) + " KB"
+        $Tamaño = [string]([math]::Round($Bytes / 1KB, 2)) + " KB"
     }
 
-    # Extraer las pÃ¡ginas impresas
-    if ($Message -match "PÃ¡ginas imprimidas: (?<Pages>\d+)") {
+    # Extraer las páginas impresas
+    if ($Message -match "Páginas imprimidas: (?<Pages>\d+)") {
         $Paginas = $Matches['Pages']
     }
 
@@ -76,8 +76,8 @@ foreach ($event in $events) {
     Write-Host "Usuario:     " -NoNewline -ForegroundColor White; Write-Host $Usuario -ForegroundColor Cyan
     Write-Host "Desde PC:    " -NoNewline -ForegroundColor White; Write-Host $Equipo -ForegroundColor Magenta
     Write-Host "Impresora:   " -NoNewline -ForegroundColor White; Write-Host $Impresora -ForegroundColor DarkYellow
-    Write-Host "PÃ¡ginas:     " -NoNewline -ForegroundColor White; Write-Host $Paginas -ForegroundColor Cyan
-    Write-Host "TamaÃ±o:      " -NoNewline -ForegroundColor White; Write-Host $TamaÃ±o -ForegroundColor Cyan
+    Write-Host "Páginas:     " -NoNewline -ForegroundColor White; Write-Host $Paginas -ForegroundColor Cyan
+    Write-Host "Tamaño:      " -NoNewline -ForegroundColor White; Write-Host $Tamaño -ForegroundColor Cyan
 }
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "`nProceso finalizado." -ForegroundColor Yellow
